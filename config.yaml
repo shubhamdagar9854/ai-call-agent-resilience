@@ -1,0 +1,34 @@
+retry:
+  initial_delay: 5
+  max_delay: 60
+  max_attempts: 3
+
+circuit_breaker:
+  failure_threshold: 3
+  recovery_timeout: 30
+  health_check_interval: 5
+
+services:
+  elevenlabs:
+    api_key: "your_key"
+    voice_id: "demo_voice_id"
+    base_url: "https://api.elevenlabs.io"
+  llm:
+    api_key: "your_gemini_key"
+  crm:
+    api_key: "your_crm_key"
+    api_url: "https://api.crm.example.com"
+
+alerts:
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "agent@yourcompany.com"
+    password: "your_app_password"
+    recipients: ["admin@company.com"]
+  telegram:
+    bot_token: "your_bot_token"
+    chat_id: "your_chat_id"
+  google_sheets:
+    credentials_file: "sheets_credentials.json"
+    sheet_id: "your_sheet_id"
